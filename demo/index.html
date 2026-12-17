@@ -1,0 +1,24 @@
+<!-- demo/index.html -->
+<!doctype html>
+<meta charset="utf-8" />
+<title>Time Mocker demo</title>
+
+<body>
+  <pre id="out"></pre>
+  <script type="module">
+    import { tmDate, tmZone, mountWidget } from "../src/index.ts";
+
+    mountWidget();
+
+    const out = document.getElementById("out");
+    function show() {
+      const d = tmDate();
+      out.textContent =
+        "ISO:  " + d.toISOString() + "\n" +
+        "Zone: " + tmZone() + "\n" +
+        "Local in that zone: " + d.toLocaleString("en-GB", { timeZone: tmZone() });
+    }
+    show();
+    setInterval(show, 500); // so the page picks up changes from the widget
+  </script>
+</body>
